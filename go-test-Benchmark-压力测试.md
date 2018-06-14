@@ -9,4 +9,6 @@ XXX必须是数字或大写字母开头
  
 测试结果如： 
 `Benchmark400fibo2-4   	 5000000    304 ns/op    0 B/op    0 allocs/op` 
-
+## Test 
+执行特定文件的单元测试： 
+`go test XXX.go XXX_test.go -v`

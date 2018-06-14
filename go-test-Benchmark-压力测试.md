@@ -11,4 +11,40 @@ XXX必须是数字或大写字母开头
 `Benchmark400fibo2-4   	 5000000    304 ns/op    0 B/op    0 allocs/op` 
 ## Test 
 执行特定文件的单元测试： 
-`go test XXX.go XXX_test.go -v`
+`go test XXX.go XXX_test.go -v`    
+    
+### 测试`HTTP Handler`: 
+``` go 
+XXX.go 
+func MyHandler(w http.ResponseWriter, r *http.Request) {
+	fmt.Fprintf(w, "Serving: %s\n", r.URL.Path)
+	fmt.Printf("Served: %s\n", r.Host)
+} 
+XXX_test.go 
+func TestMyHandler(t *testing.T) {
+	temps := []struct {
+		url string
+		res string
+	}{
+		{"/", "/"},
+		{"/haha", "/haha"},
+		{"/123", "/123"},
+		{"/我是谁", "/我是谁"},
+	}
+	for _, temp := range temps {
+		req, err := http.NewRequest("GET", temp.url, nil)
+		if err != nil {
+			fmt.Println(err)
+			return
+		}
+		rr := httptest.NewRecorder()
+		handler := http.HandlerFunc(MyHandler)
+		handler.ServeHTTP(rr, req)
+
+		except := "Serving: " + temp.res
+		got := rr.Body.String()
+		if strings.EqualFold(got, except) {
+			t.Errorf("MyHandler want: %s, got: %s", except, got)
+		}
+	}
+}

@@ -15,4 +15,5 @@ for range str {
     n++  
 }  
 ```  
-* 直接用：`len([]rune(str))`
+* 直接用：`len([]rune(str))`  
+令`a := []rune(str)` 可取通过`a[i]`取`str`的字符

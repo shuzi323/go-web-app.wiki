@@ -1,0 +1,18 @@
+## 预备知识  
+* 1Byte = 8bit, 1个中文字符需要3个字节  
+* utf-8:   
+`0XXXXXXX                      0-127, 对应128个ASCII码`  
+`110XXXXX 10XXXXXX             128-2047`  
+`1110XXXX 10XXXXXX 10XXXXXX    2048-65535`  
+
+## 取字符串的长度  
+只有ASCII字符时很简单，有中文或其他字符时：  
+* unicode/utf8包中的： utf8.RuneCountInString()  
+* 用循环：  
+``` go  
+n := 0  
+for range str {  
+    n++  
+}  
+```  
+* 直接用：`len([]rune(str))`
